@@ -32,9 +32,9 @@ When asked to clean up, format, or generate BibTeX citations, follow these rules
 - For words with diacritics (in any field, e.g., author names and titles), use the proper BibTeX escape codes with braces on the outside, e.g., `{\"u}` for u with umlaut, `{\'e}` for e with acute accent. Do not use Unicode characters for diacritics.
 - In `pages`, always write the page range with exactly two ASCII hyphens (`--`), e.g., `"2261--2271"`. Never use a single hyphen (`-`), a Unicode en-dash, or any other character.
 - In `address`, for cities in the United States of America, use the form `<City>, <Unabbreviated State>, USA`, e.g., `"New Orleans, Louisiana, USA"`.
-- Always remove the `abstract` field. Do not ask about it or mention it as an unexpected field.
+- Always remove the `abstract` and `isbn` fields. Do not ask about them or mention them as unexpected fields.
 - If an entry has a field that is not in the ordering above, do not guess where it goes. Tell the user which field is unexpected and ask for instructions.
-- Always write the `month` field as an unquoted BibTeX month macro (`jan`, `feb`, ..., `dec`), never as a quoted string or number. This is the one exception to the double-quote rule.
+- Always write the `month` field as an unquoted BibTeX month macro (`jan`, `feb`, ..., `dec`), never as a quoted string or number. This is the one exception to the double-quote rule. When the month is a range of months, join the macros with an en-dash using BibTeX string concatenation: `month = jul # "--" # aug`.
 - If the `year` or `month` is wrong, correct it (and update the year in the citation key to match), and report in the response that the mistake was fixed.
 - Authors: prefer `<first name> <last name>` form, except when necessary for correctness.
 - For names written with initials, use the initials as written (e.g., `P. Langley`). Do not expand them to full names.
@@ -49,7 +49,7 @@ When asked to clean up, format, or generate BibTeX citations, follow these rules
 
 ## Standard fields by entry type
 
-Source: the original BibTeX documentation (`btxdoc.tex`, "Entry Types"). Entry types are written in lower case (e.g., `@inproceedings`). `url` and `doi` are also allowed on any entry type. `abstract` is always removed. The standard fields `key`, `annote`, and `crossref` are not covered by the ordering above, so treat them as unexpected fields.
+Source: the original BibTeX documentation (`btxdoc.tex`, "Entry Types"). Entry types are written in lower case (e.g., `@inproceedings`). `url` and `doi` are also allowed on any entry type. `abstract` and `isbn` are always removed. The standard fields `key`, `annote`, and `crossref` are not covered by the ordering above, so treat them as unexpected fields.
 
 "A or B" means one of the two is required. "A and/or B" means at least one is required.
 
