@@ -1,0 +1,14 @@
+{
+  "name": "bdusell-claude-plugins",
+  "description": "Personal Claude Code plugins",
+  "owner": {
+    "name": "bdusell"
+  },
+  "plugins": [
+    {
+      "name": "bibtex",
+      "source": "./plugins/bibtex",
+      "description": "Format and generate BibTeX citations according to a personal style guide"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "bibtex",
+  "version": "1.0.0",
+  "description": "Format and generate BibTeX citations according to a personal style guide",
+  "author": {
+    "name": "bdusell"
+  }
+}
