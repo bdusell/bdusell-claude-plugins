@@ -25,7 +25,10 @@ When asked to clean up, format, or generate BibTeX citations, follow these rules
 
 ## Fields
 - Only use the standard BibTeX fields that are appropriate to the entry type (see "Standard fields by entry type" below), plus `url` and `doi`. Do not include `eprint`, `archivePrefix`, or `primaryClass`.
-- Keep the `url` and `doi` fields when present.
+- Keep the `url` and `doi` fields when present, subject to the rules below.
+- The `doi` field must contain a bare DOI (e.g., `"10.18653/v1/2023.acl-long.1"`), never a URL. If the value is a URL containing a DOI (e.g., `https://doi.org/10.18653/v1/2023.acl-long.1` or `http://dx.doi.org/...`), strip the URL prefix and keep only the DOI. Percent-decode any escapes in the DOI if present.
+- The `url` field must be a properly formatted, absolute URL (with a scheme such as `https://`). Fix obvious formatting problems (e.g., missing scheme, stray whitespace, escaped characters like `\_` or `\%` that were only added for LaTeX), and report any fix in the response. If the value cannot be turned into a valid URL, warn the user instead of guessing.
+- If the `url` is merely a link to the DOI (e.g., `https://doi.org/<doi>` or `https://dx.doi.org/<doi>`), remove the `url` field and keep only the `doi` field. If the entry has such a `url` but no `doi`, extract the DOI from the URL into a new `doi` field first. A `url` that points anywhere else (e.g., a publisher page, ACL Anthology, or arXiv) is kept.
 - Order fields as follows (a field that does not apply to the entry is simply not there): `title`, `author`, `year`, `month`, `journal`, `booktitle`, `volume`, `number`, `series`, `chapter`, `pages`, `edition`, `type`, `school`, `institution`, `organization`, `howpublished`, `address`, `editor`, `publisher`, `url`, `doi`, `note`.
 - Check each entry against the required fields for its entry type (see "Standard fields by entry type" below). If any required field is missing, warn the user and say which entry and which field(s). Do not invent values for missing fields.
 - In `title`, protect the capitalization of proper nouns by wrapping the first letter in braces, e.g., `{T}uring` (not `Turing`).
